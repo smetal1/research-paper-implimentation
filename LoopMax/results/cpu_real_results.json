@@ -1,0 +1,64 @@
+{
+  "args": {
+    "model": "ByteDance/Ouro-1.4B",
+    "methods": "ar,shallow1,shallow2,kvr",
+    "num_prompts": 2,
+    "max_new": 48,
+    "gamma": 8,
+    "tau": 0.3,
+    "dtype": "bfloat16",
+    "ignore_eos": false,
+    "hf_check": false,
+    "time_budget": 600.0,
+    "cpu_smoke": false,
+    "cpu": true,
+    "json_out": "cpu_real_results.json"
+  },
+  "device": "cpu",
+  "rows": [
+    {
+      "method": "ar",
+      "tokens": 96,
+      "secs": 66.02718919499966,
+      "tps": 1.4539464903841495,
+      "mean_accept_len": NaN,
+      "draft_accept_rate": NaN,
+      "loop_passes_per_tok": 4.0,
+      "exact_match": 2,
+      "prompts": 2
+    },
+    {
+      "method": "shallow1",
+      "tokens": 96,
+      "secs": 36.3210145669982,
+      "tps": 2.6430979735689153,
+      "mean_accept_len": 5.052631578947368,
+      "draft_accept_rate": 0.6015625,
+      "loop_passes_per_tok": 2.2083333333333335,
+      "exact_match": 2,
+      "prompts": 2
+    },
+    {
+      "method": "shallow2",
+      "tokens": 96,
+      "secs": 38.86541290100104,
+      "tps": 2.470062526919079,
+      "mean_accept_len": 6.4,
+      "draft_accept_rate": 0.7363636363636363,
+      "loop_passes_per_tok": 3.0,
+      "exact_match": 2,
+      "prompts": 2
+    },
+    {
+      "method": "kvr",
+      "tokens": 96,
+      "secs": 45.728543880999496,
+      "tps": 2.0993452196908597,
+      "mean_accept_len": 1.8823529411764706,
+      "draft_accept_rate": 0.6521739130434783,
+      "loop_passes_per_tok": 3.4166666666666665,
+      "exact_match": 2,
+      "prompts": 2
+    }
+  ]
+}

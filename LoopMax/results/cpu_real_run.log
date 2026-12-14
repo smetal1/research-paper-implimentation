@@ -1,0 +1,33 @@
+[note] CPU run: using float32
+==============================================================================
+python 3.13.5 | torch 2.15.0+cpu | cuda build None
+transformers 4.54.1
+safetensors 0.8.0
+huggingface_hub 0.36.2
+device: CPU (timings are NOT representative of GPU speed)
+==============================================================================
+[load] ByteDance/Ouro-1.4B: 24 layers x R=4 loops, hidden 2048, vocab 49152
+[load] done in 2.3s, params 1.43B
+[prompt 1/2] ar          48 tok in  31.79s =    1.51 tok/s
+[prompt 1/2] shallow1    48 tok in  14.57s =    3.30 tok/s, mean accept len 5.33, matches AR: True
+[prompt 1/2] shallow2    48 tok in  17.14s =    2.80 tok/s, mean accept len 6.86, matches AR: True
+[prompt 1/2] kvr         48 tok in  22.23s =    2.16 tok/s, mean accept len 2.18, matches AR: True
+    sample (AR, first 200 chars): ' Natalia sold 48 clips in April. In May, she sold half as many clips, which is $ \\frac{48}{2} = 24 $ clips. Adding the clips sold in April and May gives $'
+[prompt 2/2] ar          48 tok in  34.24s =    1.40 tok/s
+[prompt 2/2] shallow1    48 tok in  21.75s =    2.21 tok/s, mean accept len 4.80, matches AR: True
+[prompt 2/2] shallow2    48 tok in  21.72s =    2.21 tok/s, mean accept len 6.00, matches AR: True
+[prompt 2/2] kvr         48 tok in  23.50s =    2.04 tok/s, mean accept len 1.66, matches AR: True
+
+==============================================================================
+RESULTS  model=ByteDance/Ouro-1.4B  device=cpu  dtype=float32  gamma=8 tau=0.3 max_new=48
+method        tok/s  speedup accept_len draft_acc% loops/tok   ==AR
+ar             1.45    1.00x        nan        nan      4.00   2/2
+shallow1       2.64    1.82x       5.05       60.2      2.21   2/2
+shallow2       2.47    1.70x       6.40       73.6      3.00   2/2
+kvr            2.10    1.44x       1.88       65.2      3.42   2/2
+accept_len = tokens committed per verification round (accepted drafts + 1 target token).
+loops/tok  = single-loop passes (any block size) per generated token; AR is ~R per token.
+total wall time: 220.5s
+NOTE: training-free simplification of LoopMax (no trained parallel MASK drafter); numbers are
+      not comparable to the paper's 9.9x, which uses a trained drafter, H200s and 2048-token outputs.
+saved cpu_real_results.json
