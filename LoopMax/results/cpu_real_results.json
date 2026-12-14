@@ -6,7 +6,7 @@
     "max_new": 48,
     "gamma": 8,
     "tau": 0.3,
-    "dtype": "bfloat16",
+    "dtype": "float32",
     "ignore_eos": false,
     "hf_check": false,
     "time_budget": 600.0,
